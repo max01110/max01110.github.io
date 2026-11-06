@@ -13,7 +13,7 @@ export const subtitles = [
   "MASc Student, UTIAS",
 ];
 
-export const bio = `Hi, I'm Max! I'm a M.A.Sc. student at the [University of Toronto Robotics and AI Laboratory (TRAIL)](https://www.trailab.utias.utoronto.ca/) with [Prof. Steven Waslander](https://www.trailab.utias.utoronto.ca/steven-waslander), part of the [University of Toronto Robotics Institute](https://robotics.utoronto.ca/) and [UTIAS](https://www.utias.utoronto.ca/).
+export const bio = `Hi, I'm Max! I'm a M.A.Sc. student at the [University of Toronto Robotics and AI Laboratory (TRAIL)](https://www.trailab.utias.utoronto.ca/) with [Prof. Steven Waslander](https://www.trailab.utias.utoronto.ca/steven-waslander), part of the [University of Toronto Robotics Institute](https://robotics.utoronto.ca/) and [UTIAS](https://www.utias.utoronto.ca/). I'm also a Faculty Affiliate Researcher at the [Vector Institute](https://vectorinstitute.ai/).
 
 My research is broadly focused on 3D perception for autonomous robots and vehicles, with interests in 3D scene graphs and long-horizon memory for mobile robots. I'm interested in building robust, scalable systems that work reliably in the real world.
 
