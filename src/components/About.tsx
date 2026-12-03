@@ -190,7 +190,7 @@ export default function About() {
 
           {/* Photo */}
           <img
-            src="/images/profile.png"
+            src="/images/profile.jpg"
             alt={personalInfo.name}
             className="w-48 h-48 rounded-full object-cover border-2 border-stone-200 dark:border-stone-700 shadow-xl relative z-10"
             onError={(e) => {
