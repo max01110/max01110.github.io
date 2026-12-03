@@ -29,7 +29,8 @@ export interface Publication {
 
 export interface Project {
   title: string;
-  lab: string;
+  /** Optional short line under the title, e.g. "Undergraduate thesis". */
+  subtitle?: string;
   period: string;
   description: string;
   details: string;
@@ -118,26 +119,32 @@ export const publications: Publication[] = [
 
 export const projects: Project[] = [
   {
-    title: "Transformer-Based Visual Odometry",
-    lab: "TRAIL – Toronto Robotics and AI Laboratory",
-    period: "Sept 2025 – Present",
+    title: "Long-Horizon Visual Memory for Robot Question Answering",
+    period: "Sept 2026 – Present",
     description:
-      "BASc undergraduate thesis. Investigated transformer-based monocular visual odometry, integrating geometric priors into learning-based architectures.",
+      "MASc research. Deciding which visual evidence a long-lived robot should keep so it can answer questions about fine details, like the text on a label, long after it saw them.",
+    details:
+      "Increasingly, robots deployed for months in the same warehouse or hospital need to answer questions about what they have seen, like \"What does the label on that box say?\", yet their memory must be written before anyone knows what will be asked. A robot with four cameras produces over a hundred images per second, so current systems keep about one frame per second and can miss the brief moment a label was close enough to read. I'm developing a memory that links scene views to the objects in them, and a learned model that estimates what each new observation adds to the views already stored for its object, so the memory can draw on every frame of every camera.",
+  },
+  {
+    title: "LUNATIC: Illumination-Robust Features at the Lunar South Pole",
+    period: "Sept 2026 – Present",
+    description:
+      "Developing a model that predicts which image regions will still look the same when the sun moves, so robots can choose features that stay re-detectable under the lunar south pole's long, moving shadows.",
+    details:
+      "The network sits on top of frozen DINOv2 features and, conditioned on the current and future sun direction, predicts how much each image patch will change. It is trained on lunar terrain rendered under many physically valid sun angles in a photorealistic lunar simulator. Used to re-rank keypoints from any detector, early results show substantially better re-detection under illumination change for detectors such as ORB, SIFT and SuperPoint.",
+  },
+  {
+    title: "Transformer-Based Visual Odometry",
+    subtitle: "Undergraduate thesis",
+    period: "Sept 2025 – May 2026",
+    description:
+      "Investigated transformer-based monocular visual odometry, integrating geometric priors into learning-based architectures.",
     details:
       "Improved performance of state-of-the-art transformer-based VO models by incorporating pretrained depth through cross-attention mechanisms. Investigated the use of transformer models as a pose refinement step in classical VO pipelines.",
   },
   {
-    title: "3D Anomaly Detection",
-    lab: "TRAIL – Toronto Robotics and AI Laboratory",
-    period: "May 2025 – Sept 2025",
-    description:
-      "Contributed to 3D anomaly detection research through improved segmentation models and novel data augmentation pipelines for LiDAR-image data.",
-    details:
-      "Improved segmentation models through 2D-3D consistency constraints and architecture upgrades. Developed a pipeline to augment anomaly object detection datasets by injecting anomalies into paired LiDAR-image data. Extended the ALLO (anomaly localization in lunar orbit) pipeline to support 3D data via depth map generation and voxel grids.",
-  },
-  {
     title: "Inject3D",
-    lab: "TRAIL – Toronto Robotics and AI Laboratory",
     period: "2025",
     description:
       "A data augmentation pipeline that injected geometrically consistent 3D objects from Objaverse into paired LiDAR and camera scenes for anomaly detection research.",
@@ -146,7 +153,6 @@ export const projects: Project[] = [
   },
   {
     title: "Autonomous Drone Racing",
-    lab: "Flight Systems and Control Laboratory",
     period: "May 2023 – Sept 2023",
     description:
       "Built a complete autonomous drone racing platform integrating visual-inertial localization and flight control.",

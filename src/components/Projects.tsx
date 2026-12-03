@@ -45,9 +45,11 @@ export default function Projects() {
                       <ChevronDown className="w-3.5 h-3.5" />
                     </motion.div>
                   </div>
-                  <p className="text-xs text-stone-500 dark:text-stone-500 mt-0.5">
-                    {project.lab}
-                  </p>
+                  {project.subtitle && (
+                    <p className="text-xs text-stone-500 dark:text-stone-500 mt-0.5">
+                      {project.subtitle}
+                    </p>
+                  )}
                 </div>
                 <span className="font-mono text-[11px] text-stone-500 dark:text-stone-500 flex-shrink-0">
                   {project.period}
