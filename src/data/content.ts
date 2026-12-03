@@ -16,7 +16,6 @@ export interface EducationEntry {
 }
 
 export interface Publication {
-  id: string;
   year: number;
   title: string;
   authors: { name: string; highlight?: boolean }[];
@@ -79,7 +78,6 @@ export const education: EducationEntry[] = [
 
 export const publications: Publication[] = [
   {
-    id: "C.1",
     year: 2024,
     title: "Time Optimal Gate Traversing Planner for Autonomous Drone Racing",
     authors: [
@@ -95,7 +93,6 @@ export const publications: Publication[] = [
     links: { arxiv: "https://arxiv.org/abs/2309.06837" },
   },
   {
-    id: "C.2",
     year: 2024,
     title:
       "Beyond the Visible: Jointly Attending to Spectral and Spatial Dimensions with HSI-Diffusion for the FINCH Spacecraft",
@@ -106,7 +103,6 @@ export const publications: Publication[] = [
     links: { arxiv: "https://arxiv.org/abs/2406.10724" },
   },
   {
-    id: "C.3",
     year: 2022,
     title: "FINCH: A Blueprint for Accessible and Scientifically Valuable Remote Sensing Missions",
     authors: [{ name: "UTAT Space Systems (group authorship)" }],
@@ -124,7 +120,7 @@ export const projects: Project[] = [
     description:
       "MASc research. Deciding which visual evidence a long-lived robot should keep so it can answer questions about fine details, like the text on a label, long after it saw them.",
     details:
-      "Increasingly, robots deployed for months in the same warehouse or hospital need to answer questions about what they have seen, like \"What does the label on that box say?\", yet their memory must be written before anyone knows what will be asked. A robot with four cameras produces over a hundred images per second, so current systems keep about one frame per second and can miss the brief moment a label was close enough to read. I'm developing a memory that links scene views to the objects in them, and a learned model that estimates what each new observation adds to the views already stored for its object, so the memory can draw on every frame of every camera.",
+      "Increasingly, robots deployed for months in the same warehouse or hospital need to answer questions about what they have seen, like \"What does the label on that box say?\", yet their memory must be written before anyone knows what will be asked. A robot's cameras produce far more images than it can store or search, so today's systems keep only a sparse sample and can lose exactly the small details that matter later. My research focuses on how a robot should decide what to remember, keeping its memory compact while preserving the visual evidence needed to answer fine-grained questions.",
   },
   {
     title: "LUNATIC: Illumination-Robust Features at the Lunar South Pole",

@@ -20,7 +20,7 @@ export default function Publications() {
       <div className="divide-y divide-stone-100 dark:divide-stone-800/60">
         {publications.map((pub, i) => (
           <motion.article
-            key={pub.id}
+            key={pub.title}
             initial={{ opacity: 0 }}
             animate={isInView ? { opacity: 1 } : {}}
             transition={{ duration: 0.4, delay: i * 0.1 }}
@@ -35,14 +35,9 @@ export default function Publications() {
             )}
 
             <div className="flex-1 min-w-0">
-              <div className="flex items-baseline gap-2 mb-1 flex-wrap">
-                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-500">
-                  [{pub.id}]
-                </span>
-                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-500">
-                  {pub.year}
-                </span>
-              </div>
+              <p className="font-mono text-[11px] text-stone-500 dark:text-stone-500 mb-1">
+                {pub.year}
+              </p>
 
               <h3 className="font-medium text-stone-900 dark:text-stone-100 leading-snug mb-1.5 text-[0.925rem]">
                 {pub.title}
