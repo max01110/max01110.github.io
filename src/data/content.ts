@@ -47,7 +47,7 @@ export const personalInfo = {
 // Paragraphs are separated by blank lines; [text](url) becomes a link.
 export const bio = `Hi, I'm Max! I'm a M.A.Sc. student at the [University of Toronto Robotics and AI Laboratory (TRAIL)](https://www.trailab.utias.utoronto.ca/) with [Prof. Steven Waslander](https://www.trailab.utias.utoronto.ca/steven-waslander), part of the [University of Toronto Robotics Institute](https://robotics.utoronto.ca/) and [UTIAS](https://www.utias.utoronto.ca/). I'm also a Faculty Affiliate Researcher at the [Vector Institute](https://vectorinstitute.ai/).
 
-My research is broadly focused on 3D perception for autonomous robots and vehicles, with interests in 3D scene graphs and long-horizon memory for mobile robots. I'm interested in building robust, scalable systems that work reliably in the real world.
+My research is broadly focused on 3D perception for autonomous robots and vehicles, with interests in 3D scene graphs and long-horizon memory for mobile robots.
 
 Previously, I worked at [MDA Space](https://mda.space/) on the Canadarm3 robotic arm for NASA's Artemis program. I've also worked on various research projects, including transformer-based visual odometry and autonomous drone racing.`;
 
