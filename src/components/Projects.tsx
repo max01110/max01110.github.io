@@ -3,10 +3,6 @@ import { motion, useInView, AnimatePresence } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { projects } from '../data/content';
 
-const VISIBLE = projects.filter(
-  (p) => p.title !== 'FINCH CubeSat Mission' && p.title !== 'Digital Image Correlation & 3D Printing'
-);
-
 export default function Projects() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: '-80px' });
@@ -24,7 +20,7 @@ export default function Projects() {
       </motion.h2>
 
       <div className="divide-y divide-stone-100 dark:divide-stone-800/60">
-        {VISIBLE.map((project, i) => {
+        {projects.map((project, i) => {
           const isExpanded = expandedIndex === i;
           return (
             <motion.div

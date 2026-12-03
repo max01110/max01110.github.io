@@ -39,3 +39,6 @@ pnpm-debug.log*
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Full-size source images (kept locally, never deployed)
+/originals/

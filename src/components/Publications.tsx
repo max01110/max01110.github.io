@@ -71,25 +71,19 @@ export default function Publications() {
               )}
 
               <div className="flex gap-3">
-                {pub.links.arxiv && (
-                  <a
-                    href={pub.links.arxiv}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-stone-500 dark:text-stone-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors no-underline"
-                  >
-                    arXiv ↗
-                  </a>
-                )}
-                {pub.links.pdf && pub.links.pdf !== '#' && (
-                  <a
-                    href={pub.links.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-xs text-stone-500 dark:text-stone-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors no-underline"
-                  >
-                    PDF ↗
-                  </a>
+                {([['arXiv', pub.links.arxiv], ['PDF', pub.links.pdf]] as const).map(
+                  ([label, href]) =>
+                    href && (
+                      <a
+                        key={label}
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs text-stone-500 dark:text-stone-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors no-underline"
+                      >
+                        {label} ↗
+                      </a>
+                    ),
                 )}
               </div>
             </div>
