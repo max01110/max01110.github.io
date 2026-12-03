@@ -13,7 +13,7 @@ export default function Projects() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   return (
-    <section id="projects" className="py-10 border-t border-slate-200 dark:border-slate-800/60" ref={ref}>
+    <section id="projects" className="py-10 border-t border-stone-200 dark:border-stone-800/60" ref={ref}>
       <motion.h2
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
@@ -23,7 +23,7 @@ export default function Projects() {
         Research Projects
       </motion.h2>
 
-      <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
+      <div className="divide-y divide-stone-100 dark:divide-stone-800/60">
         {VISIBLE.map((project, i) => {
           const isExpanded = expandedIndex === i;
           return (
@@ -38,22 +38,22 @@ export default function Projects() {
               <div className="flex items-baseline justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <h3 className="font-medium text-slate-900 dark:text-slate-100 text-[0.95rem] leading-snug group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                    <h3 className="font-medium text-stone-900 dark:text-stone-100 text-[0.95rem] leading-snug group-hover:text-accent-600 dark:group-hover:text-accent-400 transition-colors">
                       {project.title}
                     </h3>
                     <motion.div
                       animate={{ rotate: isExpanded ? 180 : 0 }}
                       transition={{ duration: 0.2 }}
-                      className="flex-shrink-0 text-slate-300 dark:text-slate-600"
+                      className="flex-shrink-0 text-stone-400 dark:text-stone-600"
                     >
                       <ChevronDown className="w-3.5 h-3.5" />
                     </motion.div>
                   </div>
-                  <p className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
+                  <p className="text-xs text-stone-500 dark:text-stone-500 mt-0.5">
                     {project.lab}
                   </p>
                 </div>
-                <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500 flex-shrink-0">
+                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-500 flex-shrink-0">
                   {project.period}
                 </span>
               </div>
@@ -68,10 +68,10 @@ export default function Projects() {
                     className="overflow-hidden"
                   >
                     <div className="pt-3 space-y-2">
-                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                      <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">
                         {project.description}
                       </p>
-                      <p className="text-sm text-slate-500 dark:text-slate-500 leading-relaxed">
+                      <p className="text-sm text-stone-500 dark:text-stone-500 leading-relaxed">
                         {project.details}
                       </p>
                     </div>

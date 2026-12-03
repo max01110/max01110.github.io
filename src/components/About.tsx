@@ -8,7 +8,7 @@ function parseBio(text: string) {
   return text.split('\n\n').map((paragraph, pi) => {
     const parts = paragraph.split(/(\[.*?\]\(.*?\))/g);
     return (
-      <p key={pi} className="text-slate-600 dark:text-slate-400 leading-relaxed mb-4 last:mb-0">
+      <p key={pi} className="text-stone-600 dark:text-stone-400 leading-relaxed mb-4 last:mb-0">
         {parts.map((part, i) => {
           const match = part.match(/\[(.*?)\]\((.*?)\)/);
           if (match) {
@@ -49,7 +49,7 @@ function SecretName({ name, onSecret }: { name: string; onSecret: () => void }) 
       {name.slice(0, i)}
       <span
         onClick={onSecret}
-        className="cursor-pointer transition-colors duration-300 hover:text-cyan-500"
+        className="cursor-pointer transition-colors duration-300 hover:text-accent-500"
       >
         {name[i]}
       </span>
@@ -162,7 +162,7 @@ export default function About() {
                 ref={(el) => {
                   trailRef.current[i] = el;
                 }}
-                className="absolute top-0 left-0 w-1 h-1 rounded-full bg-cyan-400 opacity-0"
+                className="absolute top-0 left-0 w-1 h-1 rounded-full bg-accent-400 opacity-0"
                 style={{ willChange: 'transform, opacity' }}
               />
             ))}
@@ -173,12 +173,12 @@ export default function About() {
             >
               <div className="relative">
                 {/* Soft glow */}
-                <div className="absolute -inset-1 rounded-full bg-cyan-400/40 blur-[3px]" />
+                <div className="absolute -inset-1 rounded-full bg-accent-400/40 blur-[3px]" />
                 {/* Solar panels (fore and aft along the velocity vector) */}
-                <div className="absolute right-full top-1/2 -translate-y-1/2 mr-[1px] w-2 h-[3px] bg-gradient-to-r from-cyan-400/30 to-cyan-300/90 rounded-[1px]" />
-                <div className="absolute left-full top-1/2 -translate-y-1/2 ml-[1px] w-2 h-[3px] bg-gradient-to-l from-cyan-400/30 to-cyan-300/90 rounded-[1px]" />
+                <div className="absolute right-full top-1/2 -transtone-y-1/2 mr-[1px] w-2 h-[3px] bg-gradient-to-r from-accent-400/30 to-accent-300/90 rounded-[1px]" />
+                <div className="absolute left-full top-1/2 -transtone-y-1/2 ml-[1px] w-2 h-[3px] bg-gradient-to-l from-accent-400/30 to-accent-300/90 rounded-[1px]" />
                 {/* Bus */}
-                <div className="relative w-[7px] h-[7px] bg-cyan-300 rounded-[2px] shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
+                <div className="relative w-[7px] h-[7px] bg-accent-300 rounded-[2px] shadow-[0_0_8px_rgba(147,173,212,0.9)]" />
                 {/* Easter egg: catching the satellite launches Space Invaders */}
                 <div
                   className="absolute -inset-2.5 rounded-full pointer-events-auto cursor-pointer"
@@ -192,13 +192,13 @@ export default function About() {
           <img
             src="/images/profile.png"
             alt={personalInfo.name}
-            className="w-48 h-48 rounded-full object-cover border-2 border-slate-200 dark:border-slate-700 shadow-xl relative z-10"
+            className="w-48 h-48 rounded-full object-cover border-2 border-stone-200 dark:border-stone-700 shadow-xl relative z-10"
             onError={(e) => {
               const t = e.target as HTMLImageElement;
               t.style.display = 'none';
               t.parentElement!.insertAdjacentHTML(
                 'beforeend',
-                `<div class="w-48 h-48 rounded-full bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center shadow-xl border-2 border-slate-700 relative z-10">
+                `<div class="w-48 h-48 rounded-full bg-gradient-to-br from-accent-500 to-accent-800 flex items-center justify-center shadow-xl border-2 border-stone-700 relative z-10">
                   <span class="text-4xl font-bold text-white">MM</span>
                 </div>`,
               );
@@ -213,7 +213,7 @@ export default function About() {
           transition={{ duration: 0.7, delay: 0.25 }}
           className="flex-1 min-w-0"
         >
-          <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-5">
+          <h1 className="text-3xl font-bold tracking-tight text-stone-900 dark:text-white mb-5">
             <SecretName name={personalInfo.name} onSecret={() => trigger('doodle')} />
           </h1>
 
@@ -239,7 +239,7 @@ export default function About() {
                 target={label !== 'Email' ? '_blank' : undefined}
                 rel={label !== 'Email' ? 'noopener noreferrer' : undefined}
                 title={label}
-                className="p-2 rounded-lg text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-cyan-500/10 transition-all no-underline"
+                className="p-2 rounded-lg text-stone-500 hover:text-accent-500 dark:hover:text-accent-400 hover:bg-accent-500/10 transition-all no-underline"
                 whileHover={{ scale: 1.15 }}
                 whileTap={{ scale: 0.9 }}
               >

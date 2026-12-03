@@ -117,7 +117,7 @@ export default function CursorFollower() {
 
         {/* Center targeting dot */}
         <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-blue-500"
+          className="absolute top-1/2 left-1/2 -transtone-x-1/2 -transtone-y-1/2 w-2 h-2 rounded-full bg-blue-500"
           animate={{
             scale: [1, 1.3, 1],
             boxShadow: [
@@ -213,7 +213,7 @@ export default function CursorFollower() {
       >
           <div className="w-16 h-16 rounded-full border-2 border-green-400 animate-pulse">
             <div className="absolute inset-2 rounded-full border border-green-500/50" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-1 rounded-full bg-green-400" />
+            <div className="absolute top-1/2 left-1/2 -transtone-x-1/2 -transtone-y-1/2 w-1 h-1 rounded-full bg-green-400" />
           </div>
       </motion.div>
       )}

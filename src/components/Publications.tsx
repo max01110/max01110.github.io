@@ -7,7 +7,7 @@ export default function Publications() {
   const isInView = useInView(ref, { once: true, margin: '-80px' });
 
   return (
-    <section id="publications" className="py-10 border-t border-slate-200 dark:border-slate-800/60" ref={ref}>
+    <section id="publications" className="py-10 border-t border-stone-200 dark:border-stone-800/60" ref={ref}>
       <motion.h2
         initial={{ opacity: 0 }}
         animate={isInView ? { opacity: 1 } : {}}
@@ -17,7 +17,7 @@ export default function Publications() {
         Publications
       </motion.h2>
 
-      <div className="divide-y divide-slate-100 dark:divide-slate-800/60">
+      <div className="divide-y divide-stone-100 dark:divide-stone-800/60">
         {publications.map((pub, i) => (
           <motion.article
             key={pub.id}
@@ -36,38 +36,39 @@ export default function Publications() {
 
             <div className="flex-1 min-w-0">
               <div className="flex items-baseline gap-2 mb-1 flex-wrap">
-                <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-500">
                   [{pub.id}]
                 </span>
-                <span className="font-mono text-[11px] text-slate-400 dark:text-slate-500">
+                <span className="font-mono text-[11px] text-stone-500 dark:text-stone-500">
                   {pub.year}
                 </span>
-                {pub.award && (
-                  <span className="text-[11px] text-amber-600 dark:text-amber-400">
-                    ★ {pub.award}
-                  </span>
-                )}
               </div>
 
-              <h3 className="font-medium text-slate-900 dark:text-slate-100 leading-snug mb-1.5 text-[0.925rem]">
+              <h3 className="font-medium text-stone-900 dark:text-stone-100 leading-snug mb-1.5 text-[0.925rem]">
                 {pub.title}
               </h3>
 
-              <p className="text-sm text-slate-500 dark:text-slate-500 mb-1">
+              <p className="text-sm text-stone-500 dark:text-stone-500 mb-1">
                 {pub.authors.map((a, j) => (
                   <span key={j}>
                     {a.highlight
-                      ? <span className="font-medium text-slate-700 dark:text-slate-300">{a.name}</span>
+                      ? <span className="font-medium text-stone-700 dark:text-stone-300">{a.name}</span>
                       : a.name}
                     {j < pub.authors.length - 1 && ', '}
                   </span>
                 ))}
               </p>
 
-              <p className="text-sm text-slate-400 dark:text-slate-500 mb-2.5">
+              <p className={`text-sm text-stone-500 dark:text-stone-500 ${pub.award ? 'mb-0.5' : 'mb-2.5'}`}>
                 <span className="italic">{pub.venue}</span>
                 {pub.location && <>, {pub.location}</>}
               </p>
+
+              {pub.award && (
+                <p className="text-sm font-medium text-stone-800 dark:text-stone-200 mb-2.5">
+                  {pub.award}
+                </p>
+              )}
 
               <div className="flex gap-3">
                 {pub.links.arxiv && (
@@ -75,7 +76,7 @@ export default function Publications() {
                     href={pub.links.arxiv}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-slate-400 dark:text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors no-underline"
+                    className="text-xs text-stone-500 dark:text-stone-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors no-underline"
                   >
                     arXiv ↗
                   </a>
@@ -85,7 +86,7 @@ export default function Publications() {
                     href={pub.links.pdf}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-slate-400 dark:text-slate-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-colors no-underline"
+                    className="text-xs text-stone-500 dark:text-stone-500 hover:text-accent-600 dark:hover:text-accent-400 transition-colors no-underline"
                   >
                     PDF ↗
                   </a>

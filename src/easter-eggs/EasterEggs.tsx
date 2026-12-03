@@ -129,7 +129,7 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
             transition={{ duration: 0.2 }}
           >
             <div
-              className="absolute inset-0 bg-slate-900/50 dark:bg-navy-950/80 backdrop-blur-sm"
+              className="absolute inset-0 bg-stone-900/50 dark:bg-charcoal-950/80 backdrop-blur-sm"
               onClick={close}
             />
             <motion.div
@@ -137,12 +137,12 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ type: 'spring', stiffness: 350, damping: 28 }}
-              className="relative w-full max-w-[420px] rounded-2xl border border-cyan-500/30 bg-white dark:bg-navy-900 p-4 shadow-2xl shadow-cyan-500/10"
+              className="relative w-full max-w-[420px] rounded-2xl border border-accent-500/30 bg-white dark:bg-charcoal-900 p-4 shadow-2xl shadow-accent-500/10"
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <Gamepad2 className="w-4 h-4 text-cyan-500" />
-                  <h2 className="text-sm font-semibold text-slate-900 dark:text-white font-mono">
+                  <Gamepad2 className="w-4 h-4 text-accent-500" />
+                  <h2 className="text-sm font-semibold text-stone-900 dark:text-white font-mono">
                     {game.title}
                   </h2>
                 </div>
@@ -159,9 +159,9 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
                             'block w-1.5 h-1.5 rounded-full transition-all',
                             isFound
                               ? isCurrent
-                                ? 'bg-cyan-400 scale-125'
-                                : 'bg-cyan-500/70'
-                              : 'bg-slate-300 dark:bg-slate-700',
+                                ? 'bg-accent-400 scale-125'
+                                : 'bg-accent-500/70'
+                              : 'bg-stone-300 dark:bg-stone-700',
                           ].join(' ')}
                         />
                       );
@@ -170,7 +170,7 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
                   <button
                     onClick={close}
                     aria-label="Close game"
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    className="p-1.5 rounded-lg text-stone-500 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -179,7 +179,7 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
 
               <game.Game />
 
-              <p className="mt-3 text-center text-[11px] font-mono text-slate-400 dark:text-slate-500">
+              <p className="mt-3 text-center text-[11px] font-mono text-stone-500 dark:text-stone-500">
                 {game.controls} · Esc to close
               </p>
             </motion.div>
@@ -199,15 +199,15 @@ export function EasterEggProvider({ children }: { children: ReactNode }) {
             style={{ x: '-50%' }}
             className="fixed top-6 left-1/2 z-[120]"
           >
-            <div className="flex items-center gap-3 rounded-xl border border-cyan-500/30 bg-white/95 dark:bg-navy-900/95 backdrop-blur px-4 py-3 shadow-[0_0_30px_rgba(6,182,212,0.25)]">
-              <div className="p-2 rounded-lg bg-cyan-500/10">
-                <Gamepad2 className="w-5 h-5 text-cyan-500" />
+            <div className="flex items-center gap-3 rounded-xl border border-accent-500/30 bg-white/95 dark:bg-charcoal-900/95 backdrop-blur px-4 py-3 shadow-[0_0_30px_rgba(74,106,165,0.25)]">
+              <div className="p-2 rounded-lg bg-accent-500/10">
+                <Gamepad2 className="w-5 h-5 text-accent-500" />
               </div>
               <div className="pr-1">
-                <p className="text-sm font-semibold text-slate-900 dark:text-white">
+                <p className="text-sm font-semibold text-stone-900 dark:text-white">
                   Hidden game unlocked
                 </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
+                <p className="text-xs text-stone-500 dark:text-stone-400">
                   {toast} of {TOTAL} found
                 </p>
               </div>

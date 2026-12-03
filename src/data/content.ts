@@ -27,6 +27,7 @@ export const affiliations = [
 export const education: EducationEntry[] = [
   {
     university: "University of Toronto",
+    logo: "/images/education/uoft-crest.png",
     department: "Institute for Aerospace Studies (UTIAS)",
     departmentUrl: "https://www.utias.utoronto.ca/",
     location: "Toronto, Canada",
@@ -37,10 +38,10 @@ export const education: EducationEntry[] = [
     lab: "Toronto Robotics and AI Laboratory (TRAIL)",
     labUrl: "https://www.trailab.utias.utoronto.ca/",
     period: "September 2026 – Present",
-    current: true,
   },
   {
     university: "University of Toronto",
+    logo: "/images/education/uoft-crest.png",
     location: "Toronto, Canada",
     degree: "Bachelor of Applied Science in Engineering Science",
     specialization: "Aerospace Engineering + PEY Co-op",
@@ -59,6 +60,7 @@ export const education: EducationEntry[] = [
 
 export interface EducationEntry {
   university: string;
+  logo?: string;
   department?: string;
   departmentUrl?: string;
   location: string;
@@ -71,7 +73,6 @@ export interface EducationEntry {
   labUrl?: string;
   affiliations?: { name: string; url: string; role: string }[];
   period: string;
-  current?: boolean;
   coursework?: string[];
 }
 
@@ -89,7 +90,7 @@ export const publications: Publication[] = [
     ],
     venue: "IEEE International Conference on Robotics and Automation (ICRA)",
     location: "Yokohama, Japan",
-    award: "Best Paper on UAVs at ICRA 2024",
+    award: "Best Paper Award on UAVs",
     abstract:
       "A time-optimal planning approach for autonomous drone racing that outperforms state-of-the-art results in planning time for computing optimal trajectories through drone race tracks.",
     thumbnail: "/images/projects/totg_fig.png?v=1",

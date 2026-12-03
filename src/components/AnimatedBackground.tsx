@@ -61,7 +61,7 @@ export default function AnimatedBackground() {
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+            ctx.strokeStyle = `rgba(74, 106, 165, ${alpha})`;
             ctx.lineWidth = 0.6;
             ctx.stroke();
           }
@@ -75,7 +75,7 @@ export default function AnimatedBackground() {
           ctx.beginPath();
           ctx.moveTo(particles[i].x, particles[i].y);
           ctx.lineTo(mouse.x, mouse.y);
-          ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+          ctx.strokeStyle = `rgba(74, 106, 165, ${alpha})`;
           ctx.lineWidth = 0.8;
           ctx.stroke();
         }
@@ -84,7 +84,7 @@ export default function AnimatedBackground() {
       for (const p of particles) {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(6, 182, 212, 0.45)';
+        ctx.fillStyle = 'rgba(74, 106, 165, 0.45)';
         ctx.fill();
       }
 

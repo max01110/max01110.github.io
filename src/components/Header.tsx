@@ -20,18 +20,18 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-navy-950/80 border-b border-slate-200/60 dark:border-slate-800/60">
+    <header className="sticky top-0 z-50 backdrop-blur-md bg-paper/80 dark:bg-charcoal-950/80 border-b border-stone-200/60 dark:border-stone-800/60">
       <div className="max-w-content mx-auto px-6 py-3.5">
         <nav className="flex items-center justify-between">
-          <span className="font-mono text-sm text-slate-900 dark:text-slate-100">
-            <span className="text-cyan-500">~</span>
-            <span className="text-slate-400 dark:text-slate-600">/</span>
-            <span className="text-slate-800 dark:text-slate-200">
+          <span className="font-mono text-sm text-stone-900 dark:text-stone-100">
+            <span className="text-accent-500">~</span>
+            <span className="text-stone-500 dark:text-stone-600">/</span>
+            <span className="text-stone-800 dark:text-stone-200">
               {personalInfo.name.toLowerCase().replace(' ', '-')}
             </span>
             {/* Easter egg: the blinking terminal cursor launches Snake */}
             <motion.span
-              className="text-cyan-500 ml-0.5 cursor-pointer hover:text-violet-400 transition-colors"
+              className="text-accent-500 ml-0.5 cursor-pointer hover:text-amber-500 transition-colors"
               animate={{ opacity: [1, 0, 1] }}
               transition={{ duration: 1.2, repeat: Infinity, ease: 'steps(2)' }}
               onClick={() => trigger('snake')}
@@ -55,7 +55,7 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
 
             <motion.button
               onClick={() => setDarkMode(!darkMode)}
-              className="p-1.5 rounded-lg text-slate-400 hover:text-cyan-500 dark:hover:text-cyan-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-1.5 rounded-lg text-stone-500 hover:text-accent-500 dark:hover:text-accent-400 hover:bg-stone-100 dark:hover:bg-stone-800 transition-colors"
               aria-label="Toggle dark mode"
               whileHover={{ scale: 1.1 }}
               whileTap={{ scale: 0.9, rotate: 20 }}

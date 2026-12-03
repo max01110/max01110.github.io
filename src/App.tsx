@@ -8,15 +8,24 @@ import Footer from './components/Footer';
 import AnimatedBackground from './components/AnimatedBackground';
 import { EasterEggProvider } from './easter-eggs/EasterEggs';
 
+const darkQuery = '(prefers-color-scheme: dark)';
+
 function App() {
-  const [darkMode, setDarkMode] = useState(true);
+  // Start from the visitor's browser/OS colour scheme
+  const [darkMode, setDarkMode] = useState(() => window.matchMedia(darkQuery).matches);
+
+  // Follow the system setting if it changes while the page is open
+  useEffect(() => {
+    const mq = window.matchMedia(darkQuery);
+    const onChange = (e: MediaQueryListEvent) => setDarkMode(e.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    const root = document.documentElement;
+    root.classList.toggle('dark', darkMode);
+    root.style.colorScheme = darkMode ? 'dark' : 'light';
   }, [darkMode]);
 
   return (
